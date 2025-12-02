@@ -1,0 +1,657 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="image.png" type="image/png" />
+    <meta name="theme-color" content="#38bdf8" />
+    <title>Resumo – Segurança Contra Incêndio e Pânico (SCIP) - Completo</title>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker
+          .register("sw.js")
+          .then(() => console.log("Service Worker registrado"))
+          .catch((err) => console.error("SW erro:", err));
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #0f172a;
+        --card: #0b1222f2;
+        --muted: #94a3b8;
+        --text: #e5e7eb;
+        --accent: #38bdf8;
+        --border: #334155;
+      }
+
+      body {
+        margin: 0;
+        background: radial-gradient(
+            1200px 600px at 10% -10%,
+            rgba(56, 189, 248, 0.15),
+            transparent
+          ),
+          radial-gradient(
+            1000px 600px at 120% 20%,
+            rgba(34, 197, 94, 0.12),
+            transparent
+          ),
+          var(--bg);
+        color: var(--text);
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          "Helvetica Neue", Arial;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+
+      a:link {
+        text-decoration: none;
+      }
+
+      .btn {
+        appearance: none;
+        border: 1px solid var(--border);
+        background: #0a1222;
+        color: var(--text);
+        padding: 10px 14px;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: 0.2s;
+        font-weight: 700;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      }
+
+      .btn.primary {
+        background: linear-gradient(135deg, #38bdf8, #34d399);
+        border-color: transparent;
+        color: #001018;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 16px;
+      }
+      header h1 {
+        font-size: 1.5rem;
+        margin: 8px 0;
+      }
+      header p.muted {
+        color: var(--muted);
+        margin-top: 6px;
+      }
+
+      .card {
+        background: var(--card);
+        backdrop-filter: blur(8px);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+
+      h2 {
+        color: var(--accent);
+        margin-top: 0;
+      }
+      h3 {
+        margin-bottom: 6px;
+      }
+      p {
+        color: var(--text);
+        line-height: 1.45;
+      }
+      ul {
+        margin: 8px 0 10px 20px;
+      }
+      li {
+        margin-bottom: 6px;
+      }
+      .highlight {
+        font-weight: 700;
+        color: var(--accent);
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      .code {
+        background: rgba(0,0,0,0.25);
+        border-radius: 8px;
+        padding: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono",
+          "Helvetica Neue", monospace;
+        color: #d1fae5;
+        overflow-x: auto;
+      }
+
+      .two-cols {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .number {
+        display: inline-block;
+        min-width: 42px;
+        background: rgba(255,255,255,0.03);
+        padding: 6px 10px;
+        border-radius: 8px;
+        margin-right: 8px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .footer {
+        margin: 24px 0 40px;
+        color: var(--muted);
+        font-size: 0.9rem;
+        text-align: center;
+      }
+
+      @media (max-width: 980px) {
+        .two-cols {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        header h1 {
+          font-size: 1.25rem;
+        }
+        .container {
+          padding: 0 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>🔥 Resumo Completo – Segurança Contra Incêndio e Pânico (SCIP)</h1>
+        <!-- <p class="muted">Versão aprofundada e integrativa — preparada para estudo intensivo e prova</p> -->
+        <div style="margin-top:12px">
+          <a class="btn primary" href="https://m00nh0rs3.github.io/simulado-sscip/">Simulado</a>
+          <!-- <a class="btn" style="margin-left:8px" href="#">Baixar PDF</a> -->
+        </div>
+      </header>
+
+      <!-- 1: Visão Geral -->
+      <section class="card" id="visao-geral">
+        <h2>1. Visão geral e objetivos do SSCIP</h2>
+        <p>
+          O <span class="highlight">Serviço de Segurança Contra Incêndio e Pânico (SSCIP)</span> reúne as ações técnicas,
+          administrativas e operacionais destinadas à prevenção, controle e mitigação de incêndios e situações de pânico em edificações,
+          espaços destinados ao uso coletivo e eventos. Tem por objetivo máximo <strong>proteger vidas</strong>, reduzir danos ao patrimônio e
+          permitir resposta rápida e eficiente em incidentes.
+        </p>
+
+        <h3>1.1 Ciclo da segurança</h3>
+        <p>
+          O SSCIP funciona como um ciclo contínuo:
+        </p>
+        <ul>
+          <li><strong>Normatização e planejamento</strong> — elaboração de ITs, portarias, IATs e manual do sistema;</li>
+          <li><strong>Medidas passivas/estruturais</strong> — rotas de fuga, compartimentação, portas corta-fogo;</li>
+          <li><strong>Medidas ativas/operacionais</strong> — extintores, hidrantes, brigada, iluminação e sinalização;</li>
+          <li><strong>Investigação e retroalimentação</strong> — perícias e inspeções que orientam revisões normativas.</li>
+        </ul>
+
+        <h3>1.2 Por que é estratégico?</h3>
+        <ul>
+          <li>Reduz mortalidade em incêndios e casos de pânico.</li>
+          <li>Preserva infraestrutura crítica e documental.</li>
+          <li>Viabiliza operações seguras do Corpo de Bombeiros e demais agentes de segurança.</li>
+        </ul>
+      </section>
+
+      <!-- 2: Base Legal -->
+      <section class="card" id="base-legal">
+        <h2>2. Base legal e documentos essenciais</h2>
+        <p>
+          Conhecer a legislação e as instruções técnicas é obrigatório. Abaixo estão as referências mais relevantes para Minas Gerais e práticas adotadas:
+        </p>
+
+        <ul>
+          <li><span class="highlight">Lei Estadual nº 14.130/2001</span> — dispõe sobre prevenção contra incêndio e pânico no Estado.</li>
+          <li><span class="highlight">Decreto nº 47.998/2020</span> — regulamenta a atuação do SSCIP e define competências.</li>
+          <li><span class="highlight">Instruções Técnicas (IT) do CBMMG</span> — exemplos: IT-01 (procedimentos), IT-08 (saídas), IT-12 (brigada),
+            IT-13 (iluminação de emergência), IT-15 (sinalização), IT-16 (extintores), IT-17 (hidrantes), IT-33 (eventos), IT-39 (carnaval),
+            IT-45 (fiscalização).</li>
+          <li><span class="highlight">Instruções de Atividades Técnicas (IAT)</span> — padronizam atuação de peritos e inspetores (IAT 08, IAT 10).</li>
+          <li><span class="highlight">Portarias e resoluções</span> — regulamentam credenciamento de brigadas, formação, EVAP, entre outras.</li>
+        </ul>
+
+        <p class="muted">Dica: memorize as siglas e o tema por número de IT — em provas é um atalho eficiente.</p>
+      </section>
+
+      <!-- 3: Organização do SSCIP -->
+      <section class="card" id="organizacao">
+        <h2>3. Organização do SSCIP — quem faz o quê</h2>
+        <div class="two-cols">
+          <div>
+            <h3>3.1 DAT</h3>
+            <p>
+              Diretoria de Atividades Técnicas — órgão responsável por normatizar, coordenar peritos,
+              publicar ITs e IATs, padronizar processos e gerir o Sistema de Informação do SSCIP.
+            </p>
+          </div>
+
+          <div>
+            <h3>3.2 CAT e Unidades</h3>
+            <p>
+              Centro de Atividades Técnicas (CAT) — suporte técnico e análise. Unidades Operacionais executam vistorias, fiscalizações e respondem a demandas locais.
+            </p>
+          </div>
+        </div>
+
+        <h3>3.3 Peritos e Inspetores</h3>
+        <p>
+          Perito de incêndio: elaboração de laudo pericial (IAT 08). Inspetor de incêndio: preenchimento de formulário de inspeção e fiscalização (IAT 10).
+        </p>
+      </section>
+
+      <!-- 4: Licenciamento e PSCIP -->
+      <section class="card" id="licenciamento-detalhado">
+        <h2>4. Licenciamento e Processo de Segurança Contra Incêndio e Pânico (PSCIP)</h2>
+
+        <h3>4.1 Documentos e certificados</h3>
+        <ul>
+          <li><strong>AVCB (Auto de Vistoria do Corpo de Bombeiros)</strong> — emitido após vistoria; normalmente válido por 5 anos (verificar IT). Em alguns casos pode haver validade distinta.</li>
+          <li><strong>CLCB (Certificado de Licenciamento)</strong> — para situações declaratórias e de menor risco; também com prazos definidos na legislação.</li>
+          <li><strong>Licenciamento provisório</strong> — concedido eventualmente com prazos e condicionantes.</li>
+        </ul>
+
+        <h3>4.2 Tipos de projetos</h3>
+        <ul>
+          <li><strong>PT – Projeto Técnico:</strong> aplicação para edificações/envolvimentos de maior risco (ex.: Risco Alto, edificações altas, complexidade estrutural ou presença de sistemas hidráulicos projetados).</li>
+          <li><strong>PTS – Projeto Técnico Simplificado:</strong> sem análise prévia; a regularização é conferida após execução e vistoria.</li>
+          <li><strong>PTD – Projeto Técnico Declaratório:</strong> documentação reduzida para ocupações de menor risco.</li>
+          <li><strong>PET – Projeto Técnico de Evento:</strong> necessário para eventos classificados como risco médio/alto.</li>
+        </ul>
+
+        <h3>4.3 Fluxo típico</h3>
+        <ol>
+          <li>Apresentação do processo (Infoscip ou sistema equivalente).</li>
+          <li>Análise documental (prazo referencial: 30 dias — consulte a IT aplicável).</li>
+          <li>Vistoria de liberação (quando aplicável — prazo típico: 10 dias úteis para agendamento/retorno).</li>
+          <li>Emissão de AVCB/CLCB ou exigência de correções.</li>
+        </ol>
+
+        <h3>4.4 Exigências técnicas comuns em projetos</h3>
+        <ul>
+          <li>Plantas baixas com indicação de rotas de fuga, localização de extintores, hidrantes, sistema de alarme, pontos de iluminação de emergência;</li>
+          <li>Memorial descritivo com materiais de acabamento, resistência ao fogo de compartimentações e portas corta-fogo;</li>
+          <li>ART/RRT do responsável técnico (CREA/CAU); laudos elétricos e laudos de estabilidade, quando aplicáveis.</li>
+        </ul>
+      </section>
+
+      <!-- 5: Saídas de emergência -->
+      <section class="card" id="saidas-completo">
+        <h2>5. Saídas de Emergência — projeto e cálculo (IT-08)</h2>
+        <p>
+          O dimensionamento de saídas é crítico: garante que a população deixe a edificação antes que condições de incêndio impeçam a fuga.
+        </p>
+
+        <h3>5.1 Conceitos-chave</h3>
+        <ul>
+          <li><strong>Acesso:</strong> trecho que leva do pavimento/ambiente à rota de saída horizontal ou escada.</li>
+          <li><strong>Rota de saída horizontal:</strong> passagem entre ambientes que conduz à escada ou descarga.</li>
+          <li><strong>Escada enclausurada e rampas:</strong> elementos verticais críticos; devem ser protegidos e, em muitos casos, dotados de porta corta-fogo.</li>
+          <li><strong>Descarga:</strong> trecho final que conecta a escada ao logradouro público ou espaço seguro externo.</li>
+        </ul>
+
+        <h3>5.2 Unidade de passagem e fórmula</h3>
+        <p>
+          Unidade de passagem (UP) = <span class="highlight">55 cm</span>.
+          Para calcular o número de UPs necessários:
+        </p>
+        <div class="code">N = P / C</div>
+        <p>Onde: N = número de unidades de passagem (arredondar para cima); P = população (ocupação); C = capacidade por unidade (55 cm = 1 UP).</p>
+
+        <h3>5.3 Larguras mínimas (valores que frequentemente caem em prova)</h3>
+        <ul>
+          <li><strong>Ocupações em geral:</strong> 1,10 m (2 UP).</li>
+          <li><strong>Escadas e acessos em ocupações do grupo H (H-2, H-3):</strong> 1,65 m (3 UP) ou 2,20 m (4 UP) conforme situação.</li>
+          <li>Observações: instalações especiais e edificações com público reduzido têm regras próprias — confira IT aplicável.</li>
+        </ul>
+
+        <h3>5.4 Portas corta-fogo</h3>
+        <p>
+          Portas corta-fogo (PCF) são dispositivos de proteção passiva que retardam a propagação do fogo e fumaça. Devem possuir certificação, resistência ao fogo (tempo em minutos) adequada ao compartimento e ser instaladas com vedação e fechos automáticos.
+        </p>
+
+        <h3>5.5 Planos de abandono</h3>
+        <ul>
+          <li>Devem prever rotas, pontos de encontro, responsabilidades da brigada e formas de evacuação de PESSOAS COM MOBILIDADE REDUZIDA.</li>
+          <li>Simulados periódicos e treinamento da população fixa são obrigatórios em muitos casos.</li>
+        </ul>
+      </section>
+
+      <!-- 6: Iluminação e sinalização -->
+      <section class="card" id="iluminacao-sinalizacao-completo">
+        <h2>6. Iluminação e sinalização de emergência (IT-13 / IT-15)</h2>
+
+        <h3>6.1 Iluminação de emergência</h3>
+        <p>
+          Tem a função de manter condições mínimas de visibilidade em caso de falha da alimentação principal, permitindo a evacuação segura.
+        </p>
+        <ul>
+          <li><strong>Tipos:</strong> aclaramento (iluminação geral) e balizamento (marcação de rota);</li>
+          <li><strong>Distância referencial:</strong> pontos de aclaramento a cada <span class="highlight">15 m</span> (valor orientador — confirmar IT local);</li>
+          <li><strong>Fontes:</strong> baterias internas, geradores ou fonte de energia reservada; tempo mínimo de autonomia previsto em norma.</li>
+        </ul>
+
+        <h3>6.2 Sinalização</h3>
+        <ul>
+          <li><strong>Sinalização básica:</strong> setas e placas que indicam rotas e saídas;</li>
+          <li><strong>Sinalização complementar:</strong> identifica obstáculos, equipamentos (hidrantes, extintores), mudanças de direção e pontos de encontro;</li>
+          <li>Contraste, dimensões e posicionamento devem obedecer a normas técnicas (legibilidade a determinada distância); mantenha sempre telas de referência visíveis nos projetos.</li>
+        </ul>
+      </section>
+
+      <!-- 7: Extintores detalhado -->
+      <section class="card" id="extintores-completo">
+        <h2>7. Extintores de Incêndio — seleção, instalação e manutenção (IT-16)</h2>
+
+        <h3>7.1 Classes de incêndio</h3>
+        <ul>
+          <li><strong>Classe A:</strong> sólidos combustíveis (madeira, papel, tecido) — queimam em profundidade;</li>
+          <li><strong>Classe B:</strong> líquidos inflamáveis (álcool, gasolina, solventes) e sólidos que se liquefazem;</li>
+          <li><strong>Classe C:</strong> incêndios em equipamentos elétricos energizados;</li>
+          <li><strong>Classe D:</strong> metais combustíveis (magnésio, sódio, lítio, etc.) — agentes especiais;</li>
+          <li><strong>Classe K:</strong> óleos e gorduras de cozinha (restaurantes/profissionais).</li>
+        </ul>
+
+        <h3>7.2 Agentes e tipos de extintores</h3>
+        <ul>
+          <li><strong>Água pressurizada:</strong> eficaz em classe A; não usar em equipamentos elétricos;</li>
+          <li><strong>Espuma mecânica:</strong> A e B — forma filme sobre líquidos inflamáveis;</li>
+          <li><strong>CO₂ (dióxido de carbono):</strong> B e C — não deixa resíduo e é adequado para equipamentos elétricos;</li>
+          <li><strong>Pó Químico Seco (PQS) BC / ABC:</strong> versátil; ABC combate A, B e C;</li>
+          <li><strong>Classe D:</strong> pó específico para metais;</li>
+          <li><strong>Classe K:</strong> extintor com agente específico para óleos gordurosos.</li>
+        </ul>
+
+        <h3>7.3 Capacidade extintora (ex.: 2-A:20-B:C)</h3>
+        <p>
+          A identificação indica a capacidade de atuação em cada classe. O número natural antes do ":" se refere à capacidade em classe A (escala de A) e após ":" a capacidade em classe B (escala de B). Letras adicionais indicam cobertura de outras classes.
+        </p>
+
+        <h3>7.4 Localização e instalação</h3>
+        <ul>
+          <li>Topos dos extintores: altura máxima do topo do extintor a aproximadamente <strong>1,60 m</strong> do piso;</li>
+          <li>Instalar em locais visíveis, com sinalização e acessibilidade — distância máxima de caminhada até o extintor depende do risco (ver IT);</li>
+          <li>Fixação adequada com suportes e inspeção periódica.</li>
+        </ul>
+
+        <h3>7.5 Manutenção e testes</h3>
+        <ul>
+          <li>Inspeção mensal (selo, lacre, pressão); recarga quando necessário;</li>
+          <li>Ensaios e testes por empresa credenciada conforme periodicidade exigida;</li>
+          <li>Documentação e registros de manutenção devem estar disponíveis para fiscalização.</li>
+        </ul>
+      </section>
+
+      <!-- 8: Hidrantes e sistemas hidráulicos -->
+      <section class="card" id="hidrantes-completo">
+        <h2>8. Sistema de Hidrantes e Mangotinhos (IT-17 / IT-29)</h2>
+
+        <h3>8.1 Tipos e funções</h3>
+        <ul>
+          <li><strong>Mangotinho (sistema tipo 1):</strong> abrigo com mangueira de menor diâmetro para uso inicial;</li>
+          <li><strong>Sistemas de hidrantes (tipos 2–5):</strong> maiores vazões, diâmetros e operação complexa;</li>
+          <li><strong>Hidrante público:</strong> ligado à rede pública — responsabilidade da concessionária local.</li>
+        </ul>
+
+        <h3>8.2 Recalque</h3>
+        <p>
+          O dispositivo de recalque permite que o Corpo de Bombeiros conecte suas bombas à rede privada para alimentar o sistema interno. Características importantes:
+        </p>
+        <ul>
+          <li>Engates compatíveis (DN65mm / engate rápido);</li>
+          <li>Instalação em frente ao acesso principal ou passeio;</li>
+          <li>Tampa articulada, identificação “INCÊNDIO”, posição em ângulo para facilitar manobra.</li>
+        </ul>
+
+        <h3>8.3 Hidrantes públicos em loteamentos</h3>
+        <p>Raio de ação e posicionamento (ex.: esquinas, meio de quadras); pintura em vermelho e manutenção pela concessionária.</p>
+
+        <h3>8.4 Testes e manutenção</h3>
+        <ul>
+          <li>Ensaios hidrostáticos, testes de vazão e pressão;</li>
+          <li>Verificação de mangueiras, engates, válvulas e tampas;</li>
+          <li>Registros obrigatórios e comunicação de defeitos à concessionária quando aplicável.</li>
+        </ul>
+      </section>
+
+      <!-- 9: Brigada de Incêndio -->
+      <section class="card" id="brigada-completo">
+        <h2>9. Brigada de Incêndio — organização, treinamento e atuação (IT-12)</h2>
+
+        <h3>9.1 Tipos de brigada</h3>
+        <ul>
+          <li><strong>Brigada orgânica:</strong> composta por membros da população fixa da edificação (não necessariamente remunerados);</li>
+          <li><strong>Brigada profissional:</strong> grupo contratado com atribuições regulares de prevenção e combate;</li>
+          <li><strong>Brigada municipal/florestal/aeródromo:</strong> variações com regras específicas (Portarias 49–53).</li>
+        </ul>
+
+        <h3>9.2 Estrutura e chefia</h3>
+        <p>
+          Chefe da brigada: coordena as ações. Em brigada mista o chefe deve ser profissional (ou pessoa qualificada). O chefe atua como elo com o CBMMG em caso de incidente.
+        </p>
+
+        <h3>9.3 Formação e carga horária</h3>
+        <ul>
+          <li>Básico: 10 tempos de 50 min;</li>
+          <li>Intermediário: 28 tempos de 50 min;</li>
+          <li>Avançado: 46 tempos de 50 min.</li>
+        </ul>
+
+        <h3>9.4 Atribuições</h3>
+        <ul>
+          <li><strong>Prevenção:</strong> inspeção de equipamentos, rotas, relatórios e orientação à população;</li>
+          <li><strong>Emergência:</strong> identificação da situação, acionamento de alarme, abandono, primeiros socorros, controle de pânico e combate inicial;</li>
+          <li><strong>Retorno:</strong> recepção e orientação ao Corpo de Bombeiros, armazenamento do registro e relatório de ocorrência.</li>
+        </ul>
+
+        <h3>9.5 Treinamento prático</h3>
+        <ul>
+          <li>Exercícios simulados regulares (mínimo anual, com frequência variável conforme risco);</li>
+          <li>Treinos in company e em centro de formação credenciado;</li>
+          <li>Registro de presença e avaliação do desempenho dos brigadistas.</li>
+        </ul>
+      </section>
+
+      <!-- 10: Eventos temporários e carnaval -->
+      <section class="card" id="eventos-carnaval">
+        <h2>10. Eventos Temporários (IT-33) e Carnaval / Manifestações (IT-39)</h2>
+
+        <h3>10.1 Classificação de risco</h3>
+        <ul>
+          <li>Risco mínimo, baixo, médio e alto — avaliação por público, estruturas, presença de pirotecnia e delimitações por barreiras;</li>
+          <li>Critérios considerados: população máxima, delimitação física, estruturas provisórias, cobertura por tendas e uso de efeitos pirotécnicos.</li>
+        </ul>
+
+        <h3>10.2 Tipos de licenciamento</h3>
+        <ul>
+          <li>Declaração de Dispensa (isenção formal);</li>
+          <li>Declaração de Evento Temporário (Risco Mínimo);</li>
+          <li>Cadastro + Laudo Técnico (Risco Baixo ou Médio);</li>
+          <li>PET (Risco Alto ou eventos em edificações sem licenciamento).</li>
+        </ul>
+
+        <h3>10.3 Requisitos práticos para organizadores</h3>
+        <ul>
+          <li>Comunicar realização e características do evento via Infoscip;</li>
+          <li>Apresentar responsável técnico, ART/RRT quando houver estruturas;</li>
+          <li>Planejar circulação, distâncias, isolamento, pontos de atendimento médico e rotas de retirada;</li>
+          <li>Garantir compatibilidade de veículos (trios elétricos) com as vias e afastamento mínimo de fiação (1,5 m) — providenciar regularização junto aos órgãos de trânsito.</li>
+        </ul>
+
+        <h3>10.4 Carnaval (IT-39) — particularidades</h3>
+        <ul>
+          <li>Dispensa de licenciamento quando atendidas as condições previstas (sem palcos, sem tendas >150 m², sem delimitação por barreiras que impeçam fluxo);</li>
+          <li>Comunicação prévia é obrigatória — informações: trajeto, dimensões do trio, público previsto (referência prática: até 5 pessoas/m²), identificação do responsável;</li>
+          <li>CBMMG realiza análise de trajeto, reunião com organizadores e pode requisitar medidas de mitigação ou negar o evento se houver risco não mitigável.</li>
+        </ul>
+      </section>
+
+      <!-- 11: Fiscalização e PAF -->
+      <section class="card" id="fiscalizacao-paf">
+        <h2>11. Fiscalização e Processo Administrativo Fiscalizatório (IT-45)</h2>
+
+        <h3>11.1 Objetivos</h3>
+        <p>
+          Fiscalizar condições de segurança, aplicar sanções e garantir a regularização das edificações e eventos.
+        </p>
+
+        <h3>11.2 Infrações comuns</h3>
+        <ul>
+          <li>Não instalar medidas exigidas por norma;</li>
+          <li>Instalar medidas em desacordo com projeto aprovado;</li>
+          <li>Ausência de manutenção (extintores descarregados, hidrantes inoperantes);</li>
+          <li>Ocultação ou remoção de dispositivos de proteção;</li>
+          <li>Eventos sem documentação ou em desacordo com PET/Declaração.</li>
+        </ul>
+
+        <h3>11.3 Processo Administrativo (PAF) — etapas</h3>
+        <ol>
+          <li><strong>Autuação:</strong> lavratura do auto de infração detalhando irregularidades;</li>
+          <li><strong>Defesa:</strong> prazo de 10 dias para apresentação de defesa e documentos;</li>
+          <li><strong>Prorrogação:</strong> possibilidade de requerer prorrogação de prazo mediante petição fundamentada;</li>
+          <li><strong>Decisão e sanção:</strong> advertência, multa (valores e gradações conforme IT), cassação do AVCB, embargo ou interdição;</li>
+          <li><strong>Recurso:</strong> interposição conforme regulamentação interna.</li>
+        </ol>
+
+        <h3>11.4 Sanções típicas</h3>
+        <ul>
+          <li>Advertência escrita;</li>
+          <li>Multa (variável conforme gravidade);</li>
+          <li>Cassação do AVCB;</li>
+          <li>Embargo de obra;</li>
+          <li>Interdição de área ou edificação.</li>
+        </ul>
+      </section>
+
+      <!-- 12: Investigação de incêndios -->
+      <section class="card" id="investigacao-detalhada">
+        <h2>12. Investigação de Incêndio — Perícia, Cadeia de Custódia e Cooperação</h2>
+
+        <h3>12.1 Finalidades</h3>
+        <ul>
+          <li>Identificar causa/origem do incêndio;</li>
+          <li>Avaliar sistemas, desempenho de medidas preventivas e falhas humanas/técnicas;</li>
+          <li>Gerar subsídios para melhoria normativa e técnicas de prevenção.</li>
+        </ul>
+
+        <h3>12.2 Perícia do CBMMG vs Perícia Criminal (PCMG)</h3>
+        <p>
+          A Resolução Conjunta entre CBMMG e PCMG define papéis: a Polícia Civil prioriza investigação criminal; o CBMMG atua para retroalimentar normas e pode realizar perícia quando não houver indícios criminais. Se o CBMMG encontrar indícios de crime, suspende a investigação e aciona a Polícia Civil.
+        </p>
+
+        <h3>12.3 Cadeia de custódia</h3>
+        <p>
+          Conjunto de procedimentos para garantir controle documental e físico dos vestígios (reconhecimento, isolamento, coleta, embalagem, transporte, armazenamento e descarte). Essencial para validade probatória.
+        </p>
+
+        <h3>12.4 Registro e laudo</h3>
+        <ul>
+          <li>Laudo pericial técnico (IAT 08) com descrição minuciosa, exames e conclusões técnicas;</li>
+          <li>Formulário de inspeção (IAT 10) para vistorias que alimentam banco de dados e indicadores;</li>
+          <li>Fotografias, croquis, medições e tomadas de temperatura/sinais são evidências importantes.</li>
+        </ul>
+      </section>
+
+      <!-- 13: Checklist prático para vistorias -->
+      <section class="card" id="checklist">
+        <h2>13. Checklist prático para vistorias (resumo operacional)</h2>
+        <p>Use este checklist em vistorias e revisões — é objetivo e cobre pontos cruciais:</p>
+
+        <ul>
+          <li><span class="highlight">Documentação:</span> AVCB/CLCB válido, projetos, ART/RRT, laudos elétricos e PET quando aplicável.</li>
+          <li><span class="highlight">Rotas de fuga:</span> desobstruídas, largura correta (N = P/55), sinalizadas e com iluminação de emergência.</li>
+          <li><span class="highlight">Extintores:</span> tipo, quantidade, pressão, lacre e posicionamento.</li>
+          <li><span class="highlight">Hidrantes/recalque:</span> presença, acessibilidade, engates compatíveis e tampas identificadas.</li>
+          <li><span class="highlight">Brigada:</span> existência, formação, escala, EPIs e registros de treinamento.</li>
+          <li><span class="highlight">Sinalização e iluminação:</span> funcionamento, contraste e autonomia das fontes.</li>
+          <li><span class="highlight">Estruturas temporárias:</span> ART/RRT de projeto, segurança estrutural e distância a redes de alta tensão.</li>
+          <li><span class="highlight">Manutenção:</span> registros de manutenção de sistemas e equipamentos.</li>
+        </ul>
+      </section>
+
+      <!-- 14: Casos, lições e boas práticas -->
+      <section class="card" id="casos-boas-praticas">
+        <h2>14. Casos, lições aprendidas e boas práticas</h2>
+        <p>
+          Incidentes históricos mostram padrões — pirotecnia, materiais inflamáveis, superlotação e ausência de rotas de fuga são fatores recorrentes de tragédias.
+        </p>
+
+        <h3>14.1 Boas práticas</h3>
+        <ul>
+          <li>Projetar sempre pensando no pior cenário possível;</li>
+          <li>Manter registros de manutenção atualizados e acessíveis;</li>
+          <li>Realizar simulados regulares com população fixa e brigada;</li>
+          <li>Ter um responsável técnico identificado com ART/RRT;</li>
+          <li>Documentar todas as ocorrências e decisões (CAD) para rastreabilidade.</li>
+        </ul>
+
+        <h3>14.2 Comunicação e educação</h3>
+        <p>
+          Educação preventiva (cartilhas, treinamentos, sinalização) reduz pânico e melhora execução de planos de abandono.
+        </p>
+      </section>
+
+      <!-- 15: Fórmulas, números e memorização -->
+      <section class="card" id="numeros-memorizar">
+        <h2>15. Números, fórmulas e pontos para memorizar</h2>
+
+        <ul>
+          <li><span class="highlight">Unidade de passagem (UP):</span> 55 cm.</li>
+          <li><span class="highlight">Fórmula de dimensionamento:</span> N = P / C (P = população, C = 0,55 m por unidade).</li>
+          <li><span class="highlight">Larguras comuns:</span> 1,10 m (2 UP) e 1,65 m (3 UP) — memorize como valores-chaves.</li>
+          <li><span class="highlight">Distância de iluminação (referencial):</span> 15 m entre pontos de aclaramento.</li>
+          <li><span class="highlight">Validade usual de AVCB/CLCB:</span> 5 anos (confirmar localmente).</li>
+          <li><span class="highlight">Carga horária brigada — básico/intermediário/avançado:</span> 10 / 28 / 46 tempos (50 min cada).</li>
+        </ul>
+      </section>
+
+      <!-- 16: Perguntas práticas (autoavaliação) -->
+      <!-- <section class="card" id="perguntas-autoavaliacao">
+        <h2>16. Perguntas de autoavaliação rápidas</h2>
+        <ul>
+          <li>Como você calcula o número de unidades de passagem para um auditório de 825 pessoas?</li>
+          <li>Quais documentos um organizador deve levar para comunicar um bloco de carnaval ao CBMMG?</li>
+          <li>Quais são os sinais de que um hidrante público está fora de operação?</li>
+          <li>Quando o CBMMG deve interromper sua perícia por indício de crime?</li>
+        </ul>
+
+        <p class="muted">Resolva essas questões e cheque suas respostas com o conteúdo acima.</p>
+      </section> -->
+
+      <!-- Footer / créditos -->
+      <div class="footer muted">
+        <!-- Resumo aprofundado elaborado a partir do material das aulas 01–13 fornecidas pelo usuário, -->
+        Instruções Técnicas e IATs aplicáveis ao CBMMG (IT-08, IT-12, IT-13, IT-15, IT-16, IT-17, IT-33, IT-39, IT-45, IAT-08, IAT-10).
+        Consulte as ITs oficiais para valores e prazos específicos antes de aplicar em projetos ou processos administrativos.
+      </div>
+    </div>
+  </body>
+</html>
+```

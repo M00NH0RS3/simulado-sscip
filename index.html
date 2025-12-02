@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="image.png" type="image/png" />
+  <title>Simulado - Serviço de Segurança Contra Incêndio e Pânico</title>
+  <meta name="theme-color" content="#38bdf8" />
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker
+        .register("sw.js")
+        .then(() => console.log("Service Worker registrado"))
+        .catch((err) => console.error("SW erro:", err));
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #0b1222f2;
+      --muted: #94a3b8;
+      --text: #e5e7eb;
+      --accent: #38bdf8;
+      --ok: #16a34a;
+      --bad: #dc2626;
+      --border: #334155;
+    }
+
+    a:link {
+      text-decoration: none;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(1200px 600px at 10% -10%,
+          rgba(56, 189, 248, 0.15),
+          transparent),
+        radial-gradient(1000px 600px at 120% 20%,
+          rgba(34, 197, 94, 0.12),
+          transparent),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+        "Helvetica Neue", Arial;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    header {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      margin: 0;
+    }
+
+    .card {
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel {
+      padding: 16px;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .chip {
+      background: #0b1328;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: #0a1222;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+      font-weight: 700;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, #38bdf8, #34d399);
+      border-color: transparent;
+      color: #001018;
+    }
+
+    .q {
+      padding: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .q-title {
+      font-weight: 700;
+    }
+
+    .q-body {
+      margin-top: 8px;
+    }
+
+    .alt {
+      display: block;
+      margin: 0.25rem 0;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .alt input {
+      margin-right: 0.5rem;
+    }
+
+    .alt.sel {
+      border-color: #1f2937;
+      background: #0f1a33;
+    }
+
+    .status {
+      margin-top: 8px;
+      font-size: 0.95rem;
+    }
+
+    .status.ok {
+      color: var(--ok);
+    }
+
+    .status.bad {
+      color: var(--bad);
+    }
+
+    .ok-bg {
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.35);
+    }
+
+    .bad-bg {
+      background: rgba(220, 38, 38, 0.1);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+    }
+
+    .tools {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin: 12px 0 0;
+    }
+
+    .footer {
+      margin: 24px 0 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    details {
+      background: #0b1328;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <h1>📝 Simulado – SSCIP (50 questões)</h1>
+      <div class="row">
+        <a class="btn primary" href="https://m00nh0rs3.github.io/simulados-cbmmg-2025/index.html">Simulados</a>
+        <span id="score" class="chip">Acertos: 0/0</span>
+        <span id="aproveitamento" class="chip">Aproveitamento: 0%</span>
+      </div>
+    </header>
+
+    <section id="exam" class="card panel">
+      <div class="row" style="justify-content: space-between">
+        <strong>Marque suas respostas e clique em <em>Verificar Tudo</em> ao final
+          para obter o resultado.</strong>
+        <details>
+          <summary>Como funciona</summary>
+          <ul>
+            <li>
+              Responda as questões de múltipla escolha e as questões de
+              verdadeiro/falso.
+            </li>
+            <li>
+              Ao verificar, a questão fica
+              <b style="color: var(--ok)">verde</b> se correta,
+              <b style="color: var(--bad)">vermelha</b> se incorreta e mostra
+              a alternativa certa.
+            </li>
+            <li>Você pode <b>exportar</b> um CSV com resultados.</li>
+          </ul>
+        </details>
+        <div class="row">
+          <button id="btnReset" class="btn">Resetar</button>
+          <button id="btnExport" class="btn">Exportar CSV</button>
+          <a class="btn primary" href="resumo.html">Resumo da Matéria</a>
+        </div>
+      </div>
+      <div id="lista"></div>
+      <button id="btnCheckAll" class="btn primary">Verificar Tudo</button>
+    </section>
+
+    <!-- <p class="footer">&copy; 2025 CFSd Hotel</p> -->
+  </div>
+
+  <script>
+
+    const questoes = [
+      // --- QUESTÕES DE MÚLTIPLA ESCOLHA ---
+
+      // 1
+      {
+        n: 1,
+        enu: "Segundo o SSCIP, a função primordial das medidas de segurança contra incêndio é:",
+        alts: [
+          "Reduzir custos operacionais das edificações.",
+          "Oferecer alternativas de combate externo ao Corpo de Bombeiros.",
+          "Proteger vidas e limitar o desenvolvimento do incêndio, permitindo abandono seguro.",
+          "Garantir que a edificação resista por tempo indefinido ao fogo.",
+        ],
+        correta: "c",
+      },
+
+      // 2
+      {
+        n: 2,
+        enu: "No contexto do Decreto 47.998/2020, qual órgão é responsável pela elaboração e pela gestão das normas do SSCIP?",
+        alts: [
+          "Unidades Operacionais (UOp)",
+          "Diretoria de Atividades Técnicas (DAT)",
+          "Centro de Atividades Técnicas (CAT)",
+          "Comando de Bombeiros Especializado",
+        ],
+        correta: "b",
+      },
+
+      // 3
+      {
+        n: 3,
+        enu: "Na classificação dos processos de segurança, o Projeto Técnico Simplificado (PTS):",
+        alts: [
+          "Exige análise prévia antes da instalação das medidas.",
+          "Substitui integralmente a vistoria de liberação.",
+          "Não passa por análise prévia e depende de vistoria para emissão de AVCB quando houver exigência.",
+          "É utilizado apenas para edificações públicas.",
+        ],
+        correta: "c",
+      },
+
+      // 4
+      {
+        n: 4,
+        enu: "No cálculo de dimensionamento de rotas de fuga segundo a IT-08, a unidade de passagem corresponde a:",
+        alts: ["50 cm", "60 cm", "55 cm", "45 cm"],
+        correta: "c",
+      },
+
+      // 5
+      {
+        n: 5,
+        enu: "A largura mínima de uma rota de saída em edificações comuns, salvo exceções específicas, é de:",
+        alts: ["0,55 m", "0,90 m", "1,10 m", "1,65 m"],
+        correta: "c",
+      },
+
+      // 6
+      {
+        n: 6,
+        enu: "A função principal da iluminação de emergência de aclaramento é:",
+        alts: [
+          "Orientar apenas as portas de saída.",
+          "Garantir visibilidade geral suficiente para deslocamento seguro em queda de energia.",
+          "Marcar obstáculos ao longo da rota de fuga.",
+          "Indicar a presença de equipamentos hidráulicos.",
+        ],
+        correta: "b",
+      },
+
+      // 7
+      {
+        n: 7,
+        enu: "A distância máxima entre pontos de iluminação de emergência, conforme normatização, deve ser:",
+        alts: ["10 m", "15 m", "20 m", "25 m"],
+        correta: "b",
+      },
+
+      // 8
+      {
+        n: 8,
+        enu: "As sinalizações de segurança que indicam rotas de fuga e saídas são classificadas como:",
+        alts: ["Sinalização complementar", "Sinalização de alerta", "Sinalização básica", "Sinalização de bloqueio"],
+        correta: "c",
+      },
+
+      // 9
+      {
+        n: 9,
+        enu: "A classe de incêndio adequada para materiais sólidos que queimam em profundidade é:",
+        alts: ["Classe B", "Classe A", "Classe C", "Classe D"],
+        correta: "b",
+      },
+
+      // 10
+      {
+        n: 10,
+        enu: "Extintores de CO₂ são indicados principalmente para incêndios das classes:",
+        alts: [
+          "A e B",
+          "A e C",
+          "B e C",
+          "C e D",
+        ],
+        correta: "c",
+      },
+
+      // 11
+      {
+        n: 11,
+        enu: "Extintores classe K são obrigatórios principalmente em:",
+        alts: [
+          "Laboratórios químicos",
+          "Cozinhas profissionais com óleo e gordura animal/vegetal",
+          "Depósitos de madeira",
+          "Ambientes com equipamentos elétricos sensíveis",
+        ],
+        correta: "b",
+      },
+
+      // 12
+      {
+        n: 12,
+        enu: "A função do dispositivo de recalque em um sistema de hidrantes é:",
+        alts: [
+          "Reduzir a pressão da rede interna",
+          "Permitir alimentação externa do sistema pelo Corpo de Bombeiros",
+          "Servir como ponto de escoamento de água excedente",
+          "Indicar a reserva técnica de incêndio",
+        ],
+        correta: "b",
+      },
+
+      // 13
+      {
+        n: 13,
+        enu: "O hidrante público é responsabilidade da:",
+        alts: [
+          "Administração municipal",
+          "Concessionária local de água e esgoto",
+          "Unidade do Corpo de Bombeiros",
+          "Empresa responsável pelo loteamento",
+        ],
+        correta: "b",
+      },
+
+      // 14
+      {
+        n: 14,
+        enu: "O raio máximo de cobertura de um hidrante público em loteamentos e condomínios horizontais é:",
+        alts: ["100 m", "150 m", "200 m", "300 m"],
+        correta: "d",
+      },
+
+      // 15
+      {
+        n: 15,
+        enu: "Mangotinhos pertencem ao sistema:",
+        alts: ["Tipo 1", "Tipo 2", "Tipo 3", "Tipo 4"],
+        correta: "a",
+      },
+
+      // 16
+      {
+        n: 16,
+        enu: "A brigada orgânica caracteriza-se por:",
+        alts: [
+          "Ser composta exclusivamente por profissionais contratados",
+          "Ser formada por voluntários internos da edificação, sem remuneração",
+          "Ser terceirizada e desvinculada do empreendimento",
+          "Atuar apenas em incêndios florestais",
+        ],
+        correta: "b",
+      },
+
+      // 17
+      {
+        n: 17,
+        enu: "A carga horária mínima do nível básico de formação de brigadista é:",
+        alts: ["5 tempos", "10 tempos", "20 tempos", "28 tempos"],
+        correta: "b",
+      },
+
+      // 18
+      {
+        n: 18,
+        enu: "A atividade principal da brigada durante a emergência é:",
+        alts: [
+          "Acompanhar o engenheiro responsável",
+          "Assumir todas as funções de combate externo",
+          "Executar abandono, prestar primeiros socorros e combater princípios de incêndio",
+          "Desativar o sistema de proteção da edificação",
+        ],
+        correta: "c",
+      },
+
+      // 19
+      {
+        n: 19,
+        enu: "Eventos temporários classificados como risco mínimo ou dispensados:",
+        alts: [
+          "Não precisam adotar nenhuma medida de segurança",
+          "Somente precisam apresentar PET",
+          "Podem ser isentos de licenciamento, mas não de cumprir medidas de segurança adequadas",
+          "Devem apresentar Estudo de Viabilidade Técnica completo",
+        ],
+        correta: "c",
+      },
+
+      // 20
+      {
+        n: 20,
+        enu: "A lotação adotada como referência prática para blocos de carnaval, segundo diretrizes do CBMMG, é de até:",
+        alts: ["3 pessoas/m²", "4 pessoas/m²", "5 pessoas/m²", "6 pessoas/m²"],
+        correta: "c",
+      },
+
+      // 21
+      {
+        n: 21,
+        enu: "Sobre manifestações culturais em via pública (IT-39), o licenciamento é dispensado quando:",
+        alts: [
+          "Houver estruturas superiores a 200 m²",
+          "Forem instaladas barreiras que impeçam o fluxo",
+          "Não houver palcos, estruturas, tendas >150 m² ou bloqueios de fluxo",
+          "O público superar 10 mil pessoas",
+        ],
+        correta: "c",
+      },
+
+      // 22
+      {
+        n: 22,
+        enu: "O PET (Projeto Técnico de Evento Temporário) é obrigatório quando:",
+        alts: [
+          "O evento tem público reduzido e ocorre ao ar livre sem estruturas",
+          "O evento é classificado como risco baixo",
+          "O evento é classificado como risco médio ou alto",
+          "O organizador optar por ele voluntariamente",
+        ],
+        correta: "c",
+      },
+
+      // 23
+      {
+        n: 23,
+        enu: "O AVCB possui validade de:",
+        alts: ["3 anos", "5 anos", "7 anos", "Indeterminada"],
+        correta: "b",
+      },
+
+      // 24
+      {
+        n: 24,
+        enu: "A vistoria para emissão de AVCB deve ser realizada em até:",
+        alts: ["5 dias úteis", "7 dias úteis", "10 dias úteis", "15 dias úteis"],
+        correta: "c",
+      },
+
+      // 25
+      {
+        n: 25,
+        enu: "A fiscalização que tem como objetivo verificar o cumprimento das medidas de segurança instaladas é chamada de:",
+        alts: [
+          "Vistoria de liberação",
+          "Vistoria de investigação",
+          "Vistoria fiscalizatória",
+          "Vistoria simplificada",
+        ],
+        correta: "c",
+      },
+
+      // 26
+      {
+        n: 26,
+        enu: "Uma infração típica conforme IT-45 é:",
+        alts: [
+          "Executar manutenção antes do vencimento",
+          "Instalar medidas em desacordo com o projeto aprovado",
+          "Solicitar vistoria de liberação antes do prazo mínimo",
+          "Modificar o responsável técnico sem informar",
+        ],
+        correta: "b",
+      },
+
+      // 27
+      {
+        n: 27,
+        enu: "No processo fiscalizatório, após a autuação, o responsável possui prazo de:",
+        alts: ["3 dias", "5 dias", "10 dias", "30 dias"],
+        correta: "c",
+      },
+
+      // 28
+      {
+        n: 28,
+        enu: "A cassação de um AVCB ocorre quando:",
+        alts: [
+          "O documento perde a validade natural",
+          "A edificação permanece fechada por mais de 60 dias",
+          "As medidas instaladas não condizem com o projeto ou há risco grave para o público",
+          "O proprietário solicita voluntariamente",
+        ],
+        correta: "c",
+      },
+
+      // 29
+      {
+        n: 29,
+        enu: "A perícia de incêndio conduzida pelo CBMMG tem como foco principal:",
+        alts: [
+          "A apuração criminal dos fatos",
+          "A responsabilização civil da edificação",
+          "A identificação de causas e falhas para retroalimentar a prevenção",
+          "O cálculo exato dos danos materiais",
+        ],
+        correta: "c",
+      },
+
+      // 30
+      {
+        n: 30,
+        enu: "Quando a equipe de investigação do CBMMG encontra indícios de crime, deve:",
+        alts: [
+          "Finalizar o laudo e enviá-lo à PCMG",
+          "Assumir a investigação criminal",
+          "Interromper os trabalhos e acionar a Polícia Civil imediatamente",
+          "Continuar a perícia normalmente até a conclusão",
+        ],
+        correta: "c",
+      },
+
+      // 31
+      {
+        n: 31,
+        enu: "A cadeia de custódia é necessária para:",
+        alts: [
+          "Garantir a recuperação financeira pós-incêndio",
+          "Assegurar validade técnica e legal dos vestígios coletados",
+          "Reduzir o tempo de investigação",
+          "Facilitar a elaboração do AVCB",
+        ],
+        correta: "b",
+      },
+
+      // 32
+      {
+        n: 32,
+        enu: "A compartimentação horizontal e vertical é uma medida:",
+        alts: ["Administrativa", "Estrutural", "Ativa", "Opcional"],
+        correta: "b",
+      },
+
+      // 33
+      {
+        n: 33,
+        enu: "A população de uma edificação, para fins de cálculo de saída, deve ser determinada:",
+        alts: [
+          "Pelo número de assentos fixos existentes",
+          "Apenas pela metragem quadrada",
+          "Conforme tabela de ocupação e uso prevista na IT",
+          "De acordo com a capacidade informada pelo proprietário",
+        ],
+        correta: "c",
+      },
+
+      // 34
+      {
+        n: 34,
+        enu: "A descarga, no sistema de saídas, corresponde:",
+        alts: [
+          "Ao hall de elevadores",
+          "À parte final da rota que conduz diretamente ao exterior seguro",
+          "À escada enclausurada pressurizada",
+          "Ao corredor interno do pavimento",
+        ],
+        correta: "b",
+      },
+
+      // 35
+      {
+        n: 35,
+        enu: "A principal diferença entre sinalização básica e complementar é que:",
+        alts: [
+          "A básica exige energia elétrica, a complementar não",
+          "A complementar identifica obstáculos e sistemas, enquanto a básica orienta rotas e saídas",
+          "Ambas servem apenas para indicar equipamentos",
+          "A complementar é usada somente em áreas externas",
+        ],
+        correta: "b",
+      },
+
+      // 36
+      {
+        n: 36,
+        enu: "O responsável técnico por um PET deve possuir:",
+        alts: [
+          "Somente experiência comprovada",
+          "Registro no CREA/CAU e ART/RRT correspondente",
+          "Autorização verbal do organizador",
+          "Formação de brigadista avançado",
+        ],
+        correta: "b",
+      },
+
+      // 37
+      {
+        n: 37,
+        enu: "Os sistemas de hidrantes do tipo 2, 3, 4 e 5 diferenciam-se do mangotinho porque:",
+        alts: [
+          "Utilizam somente esguicho regulável",
+          "Possuem mangueiras de maior diâmetro, maior vazão e operações mais complexas",
+          "São limitados a edificações térreas",
+          "Não podem ser utilizados pelo Corpo de Bombeiros",
+        ],
+        correta: "b",
+      },
+
+      // 38
+      {
+        n: 38,
+        enu: "Um extintor com classificação 2-A:20-B:C indica que:",
+        alts: [
+          "Possui somente capacidade para classe A",
+          "Não serve para incêndios elétricos",
+          "Tem capacidade extintora maior em classe B que em classe A",
+          "Tem capacidade extintora igual para todas as classes",
+        ],
+        correta: "c",
+      },
+
+      // 39
+      {
+        n: 39,
+        enu: "A função do chefe da brigada mista é:",
+        alts: [
+          "Atuar somente na evacuação",
+          "Exercer funções de apoio administrativo",
+          "Coordenar as ações e deve, obrigatoriamente, ser brigadista profissional ou pessoa qualificada",
+          "Atuar apenas em cenários sem princípios de incêndio",
+        ],
+        correta: "c",
+      },
+
+      // 40
+      {
+        n: 40,
+        enu: "Considera-se princípio de incêndio:",
+        alts: [
+          "Fogo fora de controle generalizado",
+          "Qualquer foco que já atingiu a estrutura da edificação",
+          "Fase inicial ainda possível de ser combatida com meios manuais",
+          "Incêndio que se propaga verticalmente por fachada",
+        ],
+        correta: "c",
+      },
+
+      // 41
+      {
+        n: 41,
+        enu: "O uso de pirotecnia em ambientes fechados:",
+        alts: [
+          "É permitido sem restrições",
+          "É permitido somente com extintor classe K disponível",
+          "Pode demandar laudo e autorização especial devido ao risco ampliado",
+          "É irrelevante para fins de segurança",
+        ],
+        correta: "c",
+      },
+
+      // 42
+      {
+        n: 42,
+        enu: "A instalação de extintores deve obedecer à altura máxima do topo do equipamento de:",
+        alts: ["1,20 m", "1,60 m", "1,80 m", "2,00 m"],
+        correta: "b",
+      },
+
+      // 43
+      {
+        n: 43,
+        enu: "O PET deve incluir, obrigatoriamente:",
+        alts: [
+          "Somente croqui desenhado à mão",
+          "Laudo elétrico, ART/RRT e memoriais de segurança",
+          "Apenas um termo de responsabilidade do organizador",
+          "Somente medidas administrativas",
+        ],
+        correta: "b",
+      },
+
+      // 44
+      {
+        n: 44,
+        enu: "A interdição de uma edificação pela fiscalização ocorre quando:",
+        alts: [
+          "Há descumprimento administrativo leve",
+          "As medidas de segurança estão ausentes ou geram risco iminente ao público",
+          "O responsável solicita nova vistoria",
+          "A edificação muda de proprietário",
+        ],
+        correta: "b",
+      },
+
+      // 45
+      {
+        n: 45,
+        enu: "A reserva técnica de incêndio (RTI) tem como função:",
+        alts: [
+          "Reservar água para consumo humano",
+          "Fornecer água exclusiva para o sistema de combate a incêndio",
+          "Pressurizar o sistema de hidrantes automaticamente",
+          "Substituir o dispositivo de recalque",
+        ],
+        correta: "b",
+      },
+
+      // 46
+      {
+        n: 46,
+        enu: "A compartimentação por porta corta-fogo serve para:",
+        alts: [
+          "Reduzir o consumo de ar condicionado",
+          "Impedir passagem de pessoas não autorizadas",
+          "Conter o avanço de fogo e fumaça entre setores",
+          "Aumentar a ventilação do pavimento",
+        ],
+        correta: "c",
+      },
+
+      // 47
+      {
+        n: 47,
+        enu: "O sistema de alarme de incêndio tem como principal função:",
+        alts: [
+          "Reduzir ruídos internos",
+          "Detectar automaticamente e alertar ocupantes sobre princípio de incêndio",
+          "Controlar o acesso ao edifício",
+          "Monitorar consumo de energia",
+        ],
+        correta: "b",
+      },
+
+      // 48
+      {
+        n: 48,
+        enu: "A quantidade de extintores em uma edificação deve considerar:",
+        alts: [
+          "Somente o valor informado pelo proprietário",
+          "Somente o tipo de agente extintor",
+          "A área, risco e distância máxima a ser percorrida até cada extintor",
+          "A altura do prédio",
+        ],
+        correta: "c",
+      },
+
+      // 49
+      {
+        n: 49,
+        enu: "Para fins de PSCIP, o responsável técnico deve apresentar:",
+        alts: [
+          "Somente memorial descritivo",
+          "Somente planta baixa simplificada",
+          "Conjunto de documentos técnicos conforme instruções normativas, com ART/RRT",
+          "Apenas declaração de responsabilidade do proprietário",
+        ],
+        correta: "c",
+      },
+
+      // 50
+      {
+        n: 50,
+        enu: "O sistema de prevenção contra incêndio é retroalimentado principalmente por meio:",
+        alts: [
+          "Da emissão de AVCB",
+          "Das investigações de incêndio conduzidas pelo CBMMG",
+          "Da aplicação de multas",
+          "Da renovação anual de extintores",
+        ],
+        correta: "b",
+      },
+
+    ];
+
+
+    const lista = document.getElementById("lista");
+
+    function render() {
+      lista.innerHTML = "";
+      for (const q of questoes) {
+        const div = document.createElement("div");
+        div.className = "q";
+        div.id = `q${q.n}`;
+        div.innerHTML = `
+                <div class="q-head">
+                  <div class="q-title"><span class="chip">${q.n}</span> ${q.enu}</div>
+                  <button class="btn" data-action="verificar">Verificar</button>
+
+                </div>
+                <div class="q-body" role="group" aria-label="Questão ${q.n}"></div>
+                <div class="status"></div>
+              `;
+
+        const body = div.querySelector(".q-body");
+        if (q.vf) {
+          ["V", "F"].forEach((val) => {
+            const label = document.createElement("label");
+            label.className = "alt";
+            label.innerHTML = `<input type="radio" name="q${q.n}" value="${val}"> ${val}`;
+            body.appendChild(label);
+          });
+        } else {
+          const letras = ["a", "b", "c", "d"];
+          q.alts.forEach((txt, idx) => {
+            const letra = letras[idx];
+            const label = document.createElement("label");
+            label.className = "alt";
+            label.innerHTML = `<input type="radio" name="q${q.n}" value="${letra}"> (${letra}) ${txt}`;
+            body.appendChild(label);
+          });
+        }
+        lista.appendChild(div);
+      }
+
+      lista.addEventListener("change", (e) => {
+        const lab = e.target?.closest?.(".alt");
+        if (lab) {
+          const group = lab.parentElement;
+          group
+            .querySelectorAll(".alt")
+            .forEach((x) => x.classList.remove("sel"));
+          lab.classList.add("sel");
+        }
+      });
+
+      lista.addEventListener("click", (e) => {
+        const btn = e.target.closest('button[data-action="verificar"]');
+        if (!btn) return;
+        const card = btn.closest(".q");
+        const n = Number(card.id.replace("q", ""));
+        verificar(n);
+        atualizarPlacar();
+      });
+    }
+
+    function verificar(n) {
+      const q = questoes.find((x) => x.n === n);
+      const card = document.getElementById(`q${n}`);
+      const status = card.querySelector(".status");
+      const marcada = card.querySelector("input:checked");
+      card.classList.remove("ok-bg", "bad-bg");
+      status.className = "status";
+      if (!marcada) {
+        status.textContent = "Não respondida.";
+        return false;
+      }
+      const val = marcada.value.toLowerCase();
+      const ok = (q.vf ? val.toUpperCase() : val) === q.correta;
+      if (ok) {
+        card.classList.add("ok-bg");
+        status.classList.add("ok");
+        status.textContent = "✔ Correto";
+      } else {
+        card.classList.add("bad-bg");
+        status.classList.add("bad");
+        if (q.vf) {
+          status.textContent = `✖ Incorreto. Correto: ${q.correta}`;
+        } else {
+          const letras = ["a", "b", "c", "d"];
+          const idx = letras.indexOf(q.correta);
+          const textoCorreto = q.alts[idx];
+          status.textContent = `✖ Incorreto. Correto: (${q.correta}) ${textoCorreto}`;
+        }
+      }
+      return ok;
+    }
+
+    function verificarTudo() {
+      let withKey = 0,
+        correct = 0;
+      for (const q of questoes) {
+        withKey++;
+        if (verificar(q.n)) correct++;
+      }
+      atualizarPlacar(correct, withKey);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function atualizarPlacar(forceCorrect, forceTotal) {
+      let total = forceTotal ?? questoes.length;
+      let correct =
+        forceCorrect ??
+        Array.from(document.querySelectorAll(".status.ok")).length;
+      document.getElementById(
+        "score"
+      ).textContent = `Acertos: ${correct}/${total}`;
+      const ap = total ? Math.round((correct / total) * 100) : 0;
+      document.getElementById(
+        "aproveitamento"
+      ).textContent = `Aproveitamento: ${ap}%`;
+    }
+
+    function resetar() {
+      document
+        .querySelectorAll('input[type="radio"]')
+        .forEach((i) => (i.checked = false));
+      document
+        .querySelectorAll(".alt")
+        .forEach((l) => l.classList.remove("sel"));
+      document
+        .querySelectorAll(".q")
+        .forEach((c) => c.classList.remove("ok-bg", "bad-bg"));
+      document.querySelectorAll(".status").forEach((s) => {
+        s.className = "status";
+        s.textContent = "";
+      });
+      atualizarPlacar(0, questoes.length);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function exportCSV() {
+      const linhas = [
+        ["#", "Enunciado", "Resposta", "Gabarito", "Resultado"],
+      ];
+      for (const q of questoes) {
+        const card = document.getElementById(`q${q.n}`);
+        const marcada = card.querySelector("input:checked");
+        let resp = marcada ? marcada.value.toUpperCase() : "";
+        let gab = q.vf ? q.correta : q.correta.toUpperCase();
+        let resultado = card.querySelector(".status").classList.contains("ok")
+          ? "Correto"
+          : marcada
+            ? "Incorreto"
+            : "Não respondida";
+        linhas.push([
+          q.n,
+          q.enu.replaceAll("\n", " ").trim(),
+          resp,
+          gab,
+          resultado,
+        ]);
+      }
+      const csv = linhas
+        .map((r) =>
+          r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")
+        )
+        .join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "resultado_simulado_dh.csv";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    // Render e binds iniciais
+    render();
+    atualizarPlacar(0, questoes.length);
+
+    document
+      .getElementById("btnCheckAll")
+      .addEventListener("click", verificarTudo);
+    document.getElementById("btnReset").addEventListener("click", resetar);
+    document.getElementById("btnExport").addEventListener("click", exportCSV);
+  </script>
+</body>
+
+</html>
